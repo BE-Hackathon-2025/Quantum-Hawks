@@ -1,0 +1,647 @@
+/* ====== THEME ====== */
+:root{
+  --maroon:#7a0019;        /* primary */
+  --maroon-600:#8f0f25;    /* hover */
+  --gray-50:#f7f7f8;       /* page bg */
+  --gray-100:#eff1f3;      /* card border bg alt */
+  --gray-300:#d1d5db;      /* input border */
+  --gray-600:#4b5563;      /* text secondary */
+  --gray-700:#374151;      /* label text */
+  --gray-800:#1f2937;      /* text strong */
+  --white:#ffffff;
+  --shadow:0 6px 18px rgba(0,0,0,0.06);
+  --radius-lg:16px;
+  --radius-md:12px;
+  --space-1:6px;
+  --space-2:10px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+}
+
+/* ====== LAYOUT ====== */
+.auth-page{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:var(--gray-50);
+  padding:var(--space-4);
+}
+
+.auth-card{
+  width:100%;
+  max-width:440px;
+  background:var(--white);
+  border:1px solid var(--gray-100);
+  border-radius:var(--radius-lg);
+  box-shadow:var(--shadow);
+  padding:clamp(18px,4vw,24px);
+}
+
+.auth-title{
+  margin:0;
+  font-size:clamp(22px,3vw,26px);
+  font-weight:800;
+  letter-spacing:-0.3px;
+  color:var(--gray-800);
+}
+
+.auth-subtitle{
+  margin: var(--space-2) 0 var(--space-6);
+  color:var(--gray-600);
+}
+
+/* ====== GRID / STACK ====== */
+.stack{
+  display:grid;
+  gap:var(--space-4);
+}
+
+/* ====== INPUTS ====== */
+.form-group label{
+  display:block;
+  margin-bottom:var(--space-2);
+  font-size:14px;
+  font-weight:600;
+  color:var(--gray-700);
+}
+
+.input{
+  width:100%;
+  padding:0.85rem 0.9rem;
+  border-radius:var(--radius-md);
+  border:1px solid var(--gray-300);
+  outline:none;
+  background:var(--white);
+  transition: box-shadow .15s, border-color .15s, transform .02s;
+}
+
+.input:focus{
+  border-color:var(--maroon);
+  box-shadow:0 0 0 3px rgba(122,0,25,0.15);
+}
+
+/* Password field with end-button */
+.input-wrap{
+  position:relative;
+}
+
+.end-btn{
+  position:absolute;
+  right:8px;
+  top:8px;
+  padding:0.5rem 0.75rem;
+  border-radius:10px;
+  border:1px solid var(--gray-300);
+  background:var(--white);
+  cursor:pointer;
+  font-weight:600;
+}
+.end-btn:hover{
+  background:var(--gray-100);
+}
+
+/* ====== BUTTONS ====== */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  padding:0.9rem 1rem;
+  border-radius:var(--radius-md);
+  border:1px solid transparent;
+  font-weight:700;
+  cursor:pointer;
+  transition:transform .02s, box-shadow .15s, background-color .15s, border-color .15s, color .15s;
+  text-decoration:none;
+  user-select:none;
+}
+
+.btn:active{
+  transform:translateY(1px);
+}
+
+/* Primary maroon */
+.btn-primary{
+  background:var(--maroon);
+  color:var(--white);
+  border-color:var(--maroon);
+}
+.btn-primary:hover{
+  background:var(--maroon-600);
+  border-color:var(--maroon-600);
+}
+
+/* Ghost / outline gray */
+.btn-ghost{
+  background:var(--white);
+  color:var(--gray-800);
+  border-color:var(--gray-300);
+}
+.btn-ghost:hover{
+  background:var(--gray-100);
+}
+
+/* Subtle footnote */
+.footnote{
+  margin-top:var(--space-4);
+  font-size:12px;
+  color:#9ca3af;
+  text-align:center;
+}
+
+/* Make links wrap the full button without underline */
+a.btn-link{
+  text-decoration:none;
+  width:100%;
+}
+
+/* Small alignment polish on very small screens */
+@media (max-width:380px){
+  .auth-card{ padding:16px; }
+}
+
+/* === FIX FIELD ALIGNMENT === */
+.form-group { margin: 0; }
+
+.input-wrap,
+.field {
+  position: relative;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.input {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  padding: 0.85rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--gray-300);
+  outline: none;
+  background: var(--white);
+  transition: box-shadow .15s, border-color .15s, transform .02s;
+}
+
+/* give password input room for the Show/Hide button */
+.field .input {
+  padding-right: 7rem;
+}
+
+/* vertically center Show/Hide button */
+.end-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--gray-300);
+  background: var(--white);
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.auth-card .form-group,
+.auth-card .field {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* nice maroon focus ring */
+.input:focus {
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(122, 0, 25, 0.15);
+}
+
+/* ====== BACKGROUND GRADIENT (subtle, maroon-tinted) ====== */
+.auth-page{
+  position: relative;
+  /* Soft gray base + faint maroon glows */
+  background:
+    radial-gradient(1000px 600px at 10% -10%, rgba(122,0,25,0.07), transparent 60%),
+    radial-gradient(800px 500px at 120% 10%, rgba(122,0,25,0.05), transparent 55%),
+    linear-gradient(180deg, #f7f7f8 0%, #f3f4f6 50%, #eff1f3 100%);
+}
+
+/* ====== CARD ENTRANCE ANIMATION ====== */
+@keyframes authFadeSlide {
+  from { opacity: 0; transform: translateY(8px) scale(0.995); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.auth-card{
+  animation: authFadeSlide 260ms ease-out both;
+}
+
+/* ====== LOGO ROW ====== */
+.brand-row{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: var(--space-2);
+}
+.brand-name{
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  color: var(--gray-800);
+}
+
+/* ====== MOBILE POLISH ====== */
+@media (max-width: 480px){
+  .auth-card{ padding: 18px; border-radius: 14px; }
+  .auth-title{ font-size: 22px; }
+  .btn{ padding: 0.85rem 1rem; }
+  .end-btn{ padding: 0.48rem 0.7rem; }
+}
+@media (prefers-reduced-motion: reduce){
+  .auth-card{ animation: none; }
+}
+
+/* === WIZARD === */
+.wizard { overflow: hidden; }
+.wizard-progress {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.wizard-track {
+  flex: 1; height: 6px; background: var(--gray-100); border-radius: 999px; overflow: hidden; margin-right: 10px;
+}
+.wizard-bar {
+  height: 100%; background: var(--maroon); border-radius: 999px; transition: width .25s ease;
+}
+.wizard-count { color: var(--gray-600); font-size: 12px; }
+
+/* Step transitions */
+.wizard-step { min-height: 140px; }
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.enter-right { animation: slideInRight .22s ease-out both; }
+.enter-left  { animation: slideInLeft  .22s ease-out both; }
+
+.wizard-actions {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px;
+}
+
+/* === FACES SCALE === */
+.faces-scale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.face {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 10px 8px; border-radius: 12px;
+  border: 1px solid var(--gray-300); background: var(--white);
+  cursor: pointer; user-select: none;
+  transition: transform .05s, box-shadow .15s, border-color .15s, background-color .15s;
+}
+.face:active { transform: translateY(1px); }
+.face-emoji { font-size: 24px; line-height: 1; }
+.face-score { font-size: 12px; color: var(--gray-600); margin-top: 4px; }
+
+.face--active {
+  border-color: var(--maroon);
+  box-shadow: 0 0 0 3px rgba(122,0,25,0.15);
+  background: #fff7f8;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .faces-scale { grid-template-columns: repeat(5, 1fr); }
+  .wizard-actions { grid-template-columns: 1fr; }
+}
+
+/* ===== REVIEW STYLES ===== */
+.review-card {
+  border: 1px solid var(--gray-100);
+  background: var(--white);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: var(--shadow);
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.review-item {
+  border: 1px solid var(--gray-100);
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.review-item dt {
+  margin: 0 0 4px 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.review-item dd {
+  margin: 0;
+  font-size: 14px;
+  color: var(--gray-800);
+  word-break: break-word;
+}
+
+/* Span wide for longer text */
+.review-item--wide {
+  grid-column: 1 / -1;
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid var(--gray-300);
+  background: #fff;
+}
+
+.badge-yes {
+  border-color: rgba(16, 185, 129, 0.35);     /* green-400-ish */
+  background: rgba(16, 185, 129, 0.08);
+  color: #065f46;
+}
+
+.badge-no {
+  border-color: rgba(239, 68, 68, 0.35);      /* red-400-ish */
+  background: rgba(239, 68, 68, 0.08);
+  color: #7f1d1d;
+}
+
+/* ===== THANK-YOU CARD POLISH ===== */
+.thanks-wrap {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px 24px;
+}
+
+.thanks-icon {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(122, 0, 25, 0.08);
+  border: 2px solid rgba(122, 0, 25, 0.2);
+  margin-top: 6px;
+}
+
+.thanks-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 10px 0 4px;
+  color: var(--gray-800);
+}
+
+.thanks-subtitle {
+  color: var(--gray-600);
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  max-width: 400px;
+}
+
+/* === Button alignment === */
+.thanks-wrap .btn-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: #7a0019;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.thanks-wrap .btn-link:hover {
+  background-color: #600014;
+}
+
+/* Mobile */
+@media (max-width: 520px){
+  .review-grid { grid-template-columns: 1fr; }
+}
+
+/* ========= FULLSCREEN CALENDAR LAYOUT ========= */
+.calendar-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background:
+    radial-gradient(1200px 700px at -10% -20%, rgba(122,0,25,0.06), transparent 60%),
+    radial-gradient(900px 600px at 110% 0%, rgba(122,0,25,0.05), transparent 55%),
+    linear-gradient(180deg, #f7f7f8 0%, #f3f4f6 50%, #eff1f3 100%);
+}
+
+.calendar-header {
+  padding: 18px 18px 0;
+}
+.calendar-titles .auth-title { margin: 0 0 6px 0; }
+.calendar-titles .auth-subtitle { margin: 0 0 12px 0; }
+
+.calendar-main {
+  padding: 12px 18px 18px;
+}
+.calendar-container {
+  height: calc(100vh - 120px); /* fills remaining space under header */
+  border: 1px solid var(--gray-100);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ========= FullCalendar THEME (maroon) ========= */
+.calendar-container .fc {
+  --fc-border-color: #e5e7eb;
+  --fc-button-text-color: #fff;
+  --fc-button-bg-color: var(--maroon);
+  --fc-button-border-color: var(--maroon);
+  --fc-button-hover-bg-color: #600014;
+  --fc-button-hover-border-color: #600014;
+  --fc-today-bg-color: rgba(122,0,25,0.06);
+  --fc-page-bg-color: transparent;
+  font-size: 14px;
+}
+.calendar-container .fc .fc-toolbar-title { font-weight: 800; letter-spacing: -0.2px; }
+.calendar-container .fc .fc-daygrid-day-number { padding: 6px; }
+.calendar-container .fc .fc-bg-event {
+  background: rgba(122,0,25,0.18) !important; /* maroon for available days */
+}
+.calendar-container .fc .fc-daygrid-day:hover .fc-daygrid-day-frame {
+  background: rgba(122,0,25,0.05);
+  transition: background-color .15s ease;
+}
+.calendar-container .fc .fc-daygrid-day {
+  cursor: pointer;
+}
+
+/* ========= Slot Bottom Sheet (animated) ========= */
+.slot-sheet {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  transform: translateY(100%);
+  transition: transform .28s ease-in-out;
+  z-index: 60;
+}
+.slot-sheet--open { transform: translateY(0%); }
+
+.slot-sheet__content {
+  margin: 0 auto;
+  max-width: 720px;
+  background: var(--white);
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  border: 1px solid var(--gray-100);
+  border-bottom: none;
+  box-shadow: 0 -12px 24px rgba(0,0,0,0.08);
+  padding: 16px;
+}
+
+.slot-sheet__head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.slot-close {
+  background: transparent; border: none; cursor: pointer;
+  font-size: 28px; line-height: 1; color: var(--gray-600);
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 640px) {
+  .calendar-main { padding: 12px; }
+  .calendar-container { height: calc(100vh - 110px); border-radius: 14px; }
+  .slot-sheet__content { max-width: 100%; border-radius: 16px 16px 0 0; }
+  .slot-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Small entrance animation reuse */
+@keyframes authFadeSlide {
+  from { opacity: 0; transform: translateY(8px) scale(0.995); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ===== Weekly time grid theme ===== */
+.calendar-container .fc-theme-standard .fc-scrollgrid,
+.calendar-container .fc-theme-standard td,
+.calendar-container .fc-theme-standard th {
+  border-color: #e5e7eb;
+}
+
+.calendar-container .fc .fc-toolbar-title {
+  font-weight: 800;
+  letter-spacing: -0.2px;
+}
+
+.calendar-container .fc .fc-col-header-cell-cushion {
+  padding: 10px 0;
+  font-weight: 700;
+  color: var(--gray-800);
+}
+
+.calendar-container .fc-timegrid-slot-label {
+  color: var(--gray-600);
+  font-size: 12px;
+}
+
+.calendar-container .fc-timegrid-slot-lane:hover {
+  background: rgba(122,0,25,0.05);
+  transition: background-color .15s ease;
+  cursor: pointer;
+}
+
+/* Background 'available' blocks already maroon via events (rgba). 
+   Make them pop slightly on hover. */
+.calendar-container .fc-event:where(.fc-bg-event):hover {
+  filter: saturate(1.15) brightness(1.02);
+}
+
+/* Clickable slot events (thin maroon outline inside the background block) */
+.calendar-container .fc-event.slot-event {
+  border: 2px solid rgba(122,0,25,0.6) !important;
+  background: transparent !important;
+  cursor: pointer;
+  transition: transform .05s, box-shadow .15s;
+}
+.calendar-container .fc-event.slot-event:active {
+  transform: translateY(1px);
+}
+/* Remove default FullCalendar "today" highlight */
+.fc .fc-day-today { background: transparent !important; }
+
+/* ===== Centered confirmation modal ===== */
+.slot-modal {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.55); /* darker backdrop */
+  z-index: 1000;
+  padding: 16px;
+}
+
+.slot-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--white);
+  border: 1px solid var(--gray-100);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+  padding: 18px 18px 16px;
+  animation: modalPop .18s ease-out both;
+}
+
+.slot-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.slot-close {
+  background: transparent; border: none; cursor: pointer;
+  font-size: 24px; line-height: 1; color: var(--gray-600);
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+/* Remove default FullCalendar "today" highlight */
+.fc .fc-day-today { background: transparent !important; }

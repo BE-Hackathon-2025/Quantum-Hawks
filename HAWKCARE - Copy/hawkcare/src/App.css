@@ -1,0 +1,222 @@
+/* ----- Base ----- */
+:root {
+  --hc-bg: #0f172a;          /* slate-900 */
+  --hc-bg-grad-a: #1e3c72;   /* gradient start */
+  --hc-bg-grad-b: #2a5298;   /* gradient end */
+  --hc-card: #ffffff;
+  --hc-text: #0b1220;
+  --hc-muted: #6b7280;
+  --hc-primary: #1e3c72;
+  --hc-primary-600: #2a5298;
+  --hc-danger: #b91c1c;
+  --hc-ring: rgba(30, 60, 114, 0.35);
+  --hc-border: #e5e7eb;
+  --hc-shadow: 0 20px 35px rgba(0,0,0,.18);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color: var(--hc-text);
+  background: linear-gradient(135deg, var(--hc-bg-grad-a), var(--hc-bg-grad-b));
+}
+
+/* ----- Screen layout ----- */
+.hc-auth__screen {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.hc-auth__card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--hc-card);
+  border-radius: 18px;
+  padding: 28px;
+  box-shadow: var(--hc-shadow);
+}
+
+/* ----- Branding ----- */
+.hc-auth__brand {
+  text-align: center;
+  margin-bottom: 18px;
+}
+.hc-auth__logo {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 8px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: white;
+  background: linear-gradient(135deg, var(--hc-primary), var(--hc-primary-600));
+}
+.hc-auth__title {
+  margin: 6px 0 2px;
+  font-size: 1.6rem;
+  letter-spacing: 0.5px;
+}
+.hc-auth__subtitle {
+  margin: 0;
+  color: var(--hc-muted);
+  font-size: 0.95rem;
+}
+
+/* ----- Form ----- */
+.hc-auth__form {
+  display: grid;
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.hc-field { display: grid; gap: 6px; }
+
+.hc-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.hc-input__wrap {
+  position: relative;
+}
+
+.hc-input {
+  width: 100%;
+  padding: 12px 14px;
+  padding-right: 72px; /* space for toggle */
+  border: 1px solid var(--hc-border);
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: border-color .2s, box-shadow .2s;
+  outline: none;
+  background: #fff;
+}
+
+.hc-input:focus {
+  border-color: var(--hc-primary);
+  box-shadow: 0 0 0 4px var(--hc-ring);
+}
+
+.hc-input--error {
+  border-color: var(--hc-danger);
+}
+
+.hc-input__toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 6px 10px;
+  border: 1px solid var(--hc-border);
+  background: #fafafa;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.hc-input__toggle:hover {
+  background: #f3f4f6;
+}
+
+/* Errors */
+.hc-error {
+  color: var(--hc-danger);
+  font-size: 0.85rem;
+}
+
+/* Row */
+.hc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+}
+
+.hc-checkbox {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.95rem;
+  user-select: none;
+}
+.hc-checkbox input { accent-color: var(--hc-primary); }
+
+/* Button */
+.hc-btn {
+  margin-top: 4px;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, var(--hc-primary), var(--hc-primary-600));
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter .2s, transform .02s;
+}
+.hc-btn:hover { filter: brightness(1.05); }
+.hc-btn:active { transform: translateY(1px); }
+.hc-btn[disabled] { opacity: .7; cursor: not-allowed; }
+
+/* Links & Footer */
+.hc-link {
+  color: var(--hc-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+.hc-link:hover { text-decoration: underline; }
+
+.hc-auth__footer {
+  text-align: center;
+  margin-top: 14px;
+  color: var(--hc-muted);
+  font-size: 0.95rem;
+}
+
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
